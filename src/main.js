@@ -1,4 +1,4 @@
-import { SHAPES, LINEUP, STAGE, sleeve, sleevePath, clamp, lerp } from './packs.js';
+import { SHAPES, LINEUP, STAGE, NARROW, sleeve, sleevePath, clamp, lerp } from './packs.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11,6 +11,18 @@ const toggle = $('#nav-toggle'), links = $('#nav-links');
 const setMenu = (open) => { links.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); };
 toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
 links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('click', (e) => { if (!e.target.closest('#nav')) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+// the floating WhatsApp button steps aside once the quote form (with its own send buttons) is on screen...
+const fab = $('.fab'), contact = $('#contact'), heroCta = $('.cta-row');
+if (fab && contact && 'IntersectionObserver' in window) {
+  // ...and stays out of the way while the hero's own buttons are in view
+  const seen = new Map();
+  const io = new IntersectionObserver((es) => { es.forEach((e) => seen.set(e.target, e.isIntersecting)); fab.classList.toggle('away', [...seen.values()].some(Boolean)); });
+  io.observe(heroCta);
+  new IntersectionObserver(([e]) => { seen.set(contact, e.isIntersecting); fab.classList.toggle('away', [...seen.values()].some(Boolean)); }, { rootMargin: '0px 0px -25% 0px' }).observe(contact);
+}
 
 /* ---------- reveal on scroll ---------- */
 const reveals = $$('[data-reveal]');
@@ -45,26 +57,32 @@ if (matchMedia('(hover: hover)').matches) {
   const stage = $('#stage'), beam = $('#beam'), btn = $('#replay');
   if (!stage || !beam) return;
   if (reduce) { btn.hidden = true; return; }
-  const packs = LINEUP.map(([name, cx, k]) => ({ el: $('#sl-' + name), sl: sleeve(SHAPES[name], 56), cx, k, R: SHAPES[name].r * k, T: 1 }));
+  const narrow = matchMedia(NARROW.query);
+  const packs = LINEUP.map(([name, cx, k, , mx]) => ({ el: $('#sl-' + name), sl: sleeve(SHAPES[name], 56), cx, mx, k, R: SHAPES[name].r * k, T: 1 }));
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
   const setT = (p, T) => { if (T !== p.T) { p.T = T; p.el.setAttribute('d', sleevePath(p.sl, T, p.cx, STAGE.floor, p.k)); } };
-  const LOOSEN = 650, SWEEP = 3600;
-  let raf = 0, t0 = 0;
+  const LOOSEN = 650;
+  let raf = 0, t0 = 0, from = 0, to = STAGE.w, shift = 0, sweep = 3600;
   function frame(now) {
     const t = now - t0;
     if (t < LOOSEN) {
       const T = 1 - ease(t / LOOSEN);
       packs.forEach((p) => setT(p, T));
     } else {
-      const q = clamp((t - LOOSEN) / SWEEP), x = lerp(-160, STAGE.w + 160, ease(q));
-      packs.forEach((p) => setT(p, clamp((x - (p.cx - p.R - 70)) / (p.R * 2 + 230))));
+      const q = clamp((t - LOOSEN) / sweep), x = lerp(from - 160, to + 160, ease(q));
+      packs.forEach((p) => setT(p, clamp((x - (p.cx + p.mx * shift - p.R - 70)) / (p.R * 2 + 230))));
       beam.setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
       beam.setAttribute('opacity', Math.min(1, Math.sin(Math.PI * q) * 2.2).toFixed(2));
       if (q >= 1) { raf = 0; beam.setAttribute('opacity', 0); return; }
     }
     raf = requestAnimationFrame(frame);
   }
-  const play = () => { if (raf) cancelAnimationFrame(raf); t0 = performance.now(); raf = requestAnimationFrame(frame); };
+  const play = () => {
+    if (raf) cancelAnimationFrame(raf);
+    // on narrow screens the packs sit closer together and only part of the stage is in view
+    shift = narrow.matches ? 1 : 0; from = shift ? NARROW.x0 : 0; to = shift ? NARROW.x1 : STAGE.w; sweep = shift ? 2700 : 3600;
+    t0 = performance.now(); raf = requestAnimationFrame(frame);
+  };
   btn.addEventListener('click', play);
   // first run: once the line-up is on screen and the page has settled
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(play, 700); } }, { threshold: 0.5 });

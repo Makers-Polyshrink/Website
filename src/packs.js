@@ -97,12 +97,15 @@ export function partPath(fn, y0, y1, cx, fy, k, step = 0.12) {
 }
 export function sleevePath(sl, T, cx, fy, k) { const [r, y] = sl.at(T); return outline(r, y, cx, fy, k); }
 
-// hero line-up: [shape, centre x, scale (px per unit), film colour]
+// hero line-up: [shape, centre x, scale (px per unit), film colour, x shift on narrow screens]
+// On narrow screens the packs close up (CSS translates each group by its shift) and the SVG is
+// enlarged so that only the NARROW window is in view: all five packs stay visible on a phone.
 export const STAGE = { w: 1200, top: 62, h: 452, floor: 398 };
+export const NARROW = { x0: 290, x1: 910, query: '(max-width: 980px)' };
 export const LINEUP = [
-  ['hourglass', 196, 13.4, 'green'],
-  ['jar', 398, 13.4, 'yellow'],
-  ['pet', 604, 13.4, 'blue'],
-  ['pharma', 806, 14.6, 'red'],
-  ['capacitor', 1000, 16.6, 'clear'],
+  ['hourglass', 196, 13.4, 'green', 162],
+  ['jar', 398, 13.4, 'yellow', 89],
+  ['pet', 604, 13.4, 'blue', 17],
+  ['pharma', 806, 14.6, 'red', -67],
+  ['capacitor', 1000, 16.6, 'clear', -152],
 ];

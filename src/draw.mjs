@@ -32,12 +32,14 @@ function pack(name, cx, fy, k, color, { T = 1, id = '', sleeveDef = null, dashed
 /* ---------- hero ---------- */
 export function stage() {
   const { w, h, top, floor } = STAGE;
-  let pools = '', packs = '', caps = '';
-  LINEUP.forEach(([name, cx, k, color]) => {
+  let packs = '';
+  LINEUP.forEach(([name, cx, k, color, mx]) => {
     const R = SHAPES[name].r * k;
-    pools += `<ellipse cx="${cx}" cy="${floor + 3}" rx="${f1(R * 3)}" ry="26" fill="url(#p-${color})"/>`;
-    caps += `<text x="${cx}" y="${floor + 30}" text-anchor="middle">${color[0].toUpperCase() + color.slice(1)}</text>`;
-    packs += `<g>${pack(name, cx, floor, k, color, { id: 'sl-' + name })}</g>`;
+    packs += `<g class="pk" style="--mx:${mx}px">`
+      + `<ellipse cx="${cx}" cy="${floor + 3}" rx="${f1(R * 3)}" ry="26" fill="url(#p-${color})"/>`
+      + `<g id="pk-${name}">${pack(name, cx, floor, k, color, { id: 'sl-' + name })}</g>`
+      + `<g mask="url(#m-refl)"><use href="#pk-${name}" transform="matrix(1 0 0 -1 0 ${floor * 2 + 2})"/></g>`
+      + `<text x="${cx}" y="${floor + 30}" text-anchor="middle">${color[0].toUpperCase() + color.slice(1)}</text></g>`;
   });
   return `<svg class="stage-svg" viewBox="0 ${top} ${w} ${h - top}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Five packs in a row: a bottle, a jar, a tall bottle, a medicine bottle and a capacitor, each wearing a coloured shrink sleeve that tightens to its shape">
 <defs>
@@ -47,11 +49,8 @@ export function stage() {
 <linearGradient id="g-beam"><stop offset="0" stop-color="#FF7A3D" stop-opacity="0"/><stop offset=".5" stop-color="#FF8A4A" stop-opacity=".34"/><stop offset="1" stop-color="#FF7A3D" stop-opacity="0"/></linearGradient>
 <linearGradient id="g-core" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD0A8" stop-opacity="0"/><stop offset=".3" stop-color="#FFD0A8" stop-opacity=".95"/><stop offset=".85" stop-color="#FFD0A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFD0A8" stop-opacity="0"/></linearGradient>
 </defs>
-<g class="pools">${pools}</g>
-<g id="lineup">${packs}</g>
-<g mask="url(#m-refl)"><use href="#lineup" transform="matrix(1 0 0 -1 0 ${floor * 2 + 2})"/></g>
 <rect x="40" y="${floor}" width="${w - 80}" height="1" fill="url(#g-floor)"/>
-<g class="stage-caps">${caps}</g>
+${packs}
 <g id="beam" opacity="0"><rect x="-110" y="10" width="220" height="${floor - 10}" fill="url(#g-beam)"/><rect x="-0.75" y="10" width="1.5" height="${floor - 10}" fill="url(#g-core)"/></g>
 </svg>`;
 }

@@ -33,7 +33,7 @@
   <div class="nav-in">
     <a class="brand" href="#top" aria-label="Makers Polyshrink home"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span>Makers Polyshrink</span></a>
     <nav class="nav-links" id="nav-links" aria-label="Sections">
-      <a href="#products">Products</a><a href="#why">Why us</a><a href="#specs">Specs</a><a href="#sizer">Sleeve sizer</a><a href="#industries">Industries</a><a href="#about">About</a>
+      <a href="#products">Products</a><a href="#why">Why us</a><a href="#specs">Specs</a><a href="#sizer">Sleeve sizer</a><a href="#industries">Industries</a><a href="#about">About</a><a class="menu-cta" href="#contact">Get a quote</a>
     </nav>
     <a class="btn btn-heat nav-cta" href="#contact">Get a quote</a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
@@ -44,9 +44,9 @@
 
 <section class="hero">
   <div class="wrap hero-in">
-    <p class="pill"><i></i>PVC heat-shrink sleeves · Made in Valsad, Gujarat</p>
+    <p class="pill"><i></i><span><span class="hide-s">PVC heat-shrink sleeves · </span>Made in Valsad, Gujarat</span></p>
     <h1>Shrink sleeves, <span class="grad">engineered to fit.</span></h1>
-    <p class="lede">We develop and manufacture shrink film in house: plain and printed sleeves, cap seals, shrink bags and special-purpose sleeves for pharma, food, cosmetic, agro and electrical packs.</p>
+    <p class="lede">We develop and manufacture shrink film in house: plain and printed sleeves, cap seals, shrink bags and special-purpose sleeves<span class="hide-s"> for pharma, food, cosmetic, agro and electrical packs</span>.</p>
     <div class="cta-row">
       <a class="btn btn-heat btn-lg" href="#contact">Get a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn-glass btn-lg" href="#products">Explore products</a>
@@ -136,19 +136,19 @@
       </article>
       <article class="card w-card" style="--hue:var(--blue)" data-reveal>
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
-        <h3>Electrical insulation</h3><p>Insulation properties are guaranteed, batch after batch.</p>
+        <div class="w-t"><h3>Electrical insulation</h3><p>Insulation properties are guaranteed, batch after batch.</p></div>
       </article>
       <article class="card w-card" style="--hue:var(--green)" data-reveal>
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3m12 0h3M6 7v10M18 7v10M9 9v6m6-6v6M9 12h6"/></svg></span>
-        <h3>Mechanical strength</h3><p>Tensile strength, elongation at break and water absorption are guaranteed.</p>
+        <div class="w-t"><h3>Mechanical strength</h3><p>Tensile strength, elongation at break and water absorption are guaranteed.</p></div>
       </article>
       <article class="card w-card" style="--hue:var(--ice)" data-reveal>
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.200 6 10.500A6 6 0 0 1 6 13.500C6 9.200 12 3 12 3Z"/></svg></span>
-        <h3>Moisture &amp; oil resistance</h3><p>Stays intact on damp, oily and chilled packs.</p>
+        <div class="w-t"><h3>Moisture &amp; oil resistance</h3><p>Stays intact on damp, oily and chilled packs.</p></div>
       </article>
       <article class="card w-card" style="--hue:var(--yellow)" data-reveal>
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg></span>
-        <h3>Excellent printability</h3><p>Takes ink cleanly, so brand colours stay sharp after the shrink.</p>
+        <div class="w-t"><h3>Excellent printability</h3><p>Takes ink cleanly, so brand colours stay sharp after the shrink.</p></div>
       </article>
       <article class="card w-card w-drop" style="--hue:var(--red)" data-reveal>
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.500 3.200 7.800 8 9 4.800-1.200 8-4.500 8-9V6l-8-3Z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></span>
@@ -207,11 +207,11 @@
     <div class="card sizer" data-reveal>
       <form class="sz-in" id="sizer-form" novalidate>
         <div class="field">
-          <div class="field-top"><label for="sz-max">Widest diameter</label><span class="num"><input id="sz-max-n" type="number" min="8" max="380" step="1" value="72" aria-label="Widest diameter in millimetres"> mm</span></div>
+          <div class="field-top"><label for="sz-max">Widest diameter</label><span class="num"><input id="sz-max-n" type="number" min="8" max="380" step="1" value="72" inputmode="numeric" aria-label="Widest diameter in millimetres"> mm</span></div>
           <input id="sz-max" type="range" min="8" max="380" step="1" value="72">
         </div>
         <div class="field">
-          <div class="field-top"><label for="sz-min">Narrowest diameter the sleeve covers</label><span class="num"><input id="sz-min-n" type="number" min="5" max="380" step="1" value="46" aria-label="Narrowest diameter in millimetres"> mm</span></div>
+          <div class="field-top"><label for="sz-min">Narrowest diameter the sleeve covers</label><span class="num"><input id="sz-min-n" type="number" min="5" max="380" step="1" value="46" inputmode="numeric" aria-label="Narrowest diameter in millimetres"> mm</span></div>
           <input id="sz-min" type="range" min="5" max="380" step="1" value="46">
         </div>
         <p class="fine">An estimate: half the widest circumference plus a small slip allowance. We confirm every size against your sample pack.</p>
@@ -317,8 +317,8 @@
         <div class="f"><label for="q-phone">Phone</label><input id="q-phone" type="tel" data-k="Phone" autocomplete="tel"></div>
         <div class="f"><label for="q-product">Product</label>
           <select id="q-product" data-k="Product"><option value="">Choose a product</option><option>Plain sleeves</option><option>Printed sleeves</option><option>Cap seals</option><option>Shrink bags / sleeves</option><option>Capacitor / refrigerator sleeves</option><option>General packing sleeves</option><option>Special purpose sleeves</option><option>Polyolefin shrink film / bags</option></select></div>
-        <div class="f"><label for="q-width">Lay-flat width (mm)</label><input id="q-width" type="text" inputmode="decimal" data-k="Lay-flat width (mm)" placeholder="20 to 600"></div>
-        <div class="f"><label for="q-thick">Thickness (micron)</label><input id="q-thick" type="text" inputmode="decimal" data-k="Thickness (micron)" placeholder="30 to 200"></div>
+        <div class="f f-half"><label for="q-width">Lay-flat width (mm)</label><input id="q-width" type="text" inputmode="decimal" data-k="Lay-flat width (mm)" placeholder="20 to 600"></div>
+        <div class="f f-half"><label for="q-thick">Thickness (micron)</label><input id="q-thick" type="text" inputmode="decimal" data-k="Thickness (micron)" placeholder="30 to 200"></div>
         <div class="f"><label for="q-colour">Colour</label>
           <select id="q-colour" data-k="Colour"><option value="">Choose a colour</option><option>Clear</option><option>Blue</option><option>Red</option><option>Green</option><option>Yellow</option><option>Other</option></select></div>
         <div class="f"><label for="q-qty">Quantity</label><input id="q-qty" type="text" data-k="Quantity" placeholder="e.g. 500 kg a month"></div>
